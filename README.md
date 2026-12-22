@@ -1,4 +1,4 @@
-# Forecasting air-raid alerts in Ukraine, one day ahead, without leakage
+# Forecasting air-raid alerts in Ukraine, one day ahead, with leakage checks
 
 KSE Agentic AI School, Stage 2. The question: how many air-raid alert starts will be recorded across Ukraine's regions
 tomorrow, using only what is known at midnight? The forecast is evaluated on the latest 8 weeks of data (2026-08-17 to
@@ -6,10 +6,7 @@ tomorrow, using only what is known at midnight? The forecast is evaluated on the
 and by `checks/`); descriptive reports use the whole series, and the one assumption, data availability, is stated in the
 leakage table.
 
-**Headline result.** On the 56 validation days, where they were chosen, the selected models had a 34-38% lower error
-(MAE) than the naive forecast ("same as yesterday"). On the 56 test days none of them does: the alert level rose from 112
-to 148 starts a day, and models with a long memory run low. The result is reported as it is, without tuning on the test
-window (see [Results](#results)).
+**Headline result.** The 28-day moving average and Ridge were selected on 56 validation days, where their MAE was 12.4 and 13.2 versus 20.1 for the naive forecast. On the 56-day test, neither beat the naive baseline (MAE 20.5 and 18.6 versus 17.0). A 3-day moving average scored 16.3 on test, but was not selected on validation. The mean alert level rose from 111.6 to 148.1 starts per day; results are reported without tuning on the test window (see [Results](#results)).
 
 ## What is predicted
 
